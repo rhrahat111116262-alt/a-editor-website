@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hero Programmer Photo Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Hero Programmer</span>
+          <h1>Photo Lab</h1>
+          <p>Upload your photo, choose or add a frame, apply professional editing effects, and download your final canvas.</p>
+        </div>
+      </header>
+
+      <main class="editor-grid">
+        <section class="panel controls">
+          <div class="control-group">
+            <label for="imageUpload">Upload your photo</label>
+            <input id="imageUpload" type="file" accept="image/*" />
+          </div>
+
+          <div class="control-group">
+            <label for="customFrameUpload">Upload your own frame</label>
+            <input id="customFrameUpload" type="file" accept="image/*" />
+            <p class="hint">Use a transparent PNG to overlay a custom frame or mask.</p>
+          </div>
+
+          <div class="control-group">
+            <label>Built-in frame styles</label>
+            <div class="frame-options" id="frameOptions"></div>
+          </div>
+
+          <div class="divider" />
+
+          <div class="control-group">
+            <label>Photo filters</label>
+            <div class="slider-row">
+              <label for="brightness">Brightness <span id="brightnessValue">100%</span></label>
+              <input id="brightness" type="range" min="50" max="150" value="100" />
+            </div>
+            <div class="slider-row">
+              <label for="contrast">Contrast <span id="contrastValue">100%</span></label>
+              <input id="contrast" type="range" min="50" max="150" value="100" />
+            </div>
+            <div class="slider-row">
+              <label for="saturation">Saturation <span id="saturationValue">100%</span></label>
+              <input id="saturation" type="range" min="0" max="200" value="100" />
+            </div>
+            <div class="slider-row">
+              <label for="blur">Blur <span id="blurValue">0px</span></label>
+              <input id="blur" type="range" min="0" max="10" value="0" step="0.5" />
+            </div>
+          </div>
+
+          <div class="control-group check-group">
+            <label><input id="grayscale" type="checkbox" /> Grayscale</label>
+            <label><input id="sepia" type="checkbox" /> Sepia</label>
+            <label><input id="invert" type="checkbox" /> Invert</label>
+            <label><input id="vignette" type="checkbox" /> Vignette</label>
+            <label><input id="smooth" type="checkbox" /> Smooth Retouch</label>
+          </div>
+
+          <div class="control-group">
+            <label for="maskSelect">Mask effect</label>
+            <select id="maskSelect">
+              <option value="none">No mask</option>
+              <option value="soft-circle">Soft circle</option>
+              <option value="cinematic">Cinematic bars</option>
+              <option value="spotlight">Spotlight</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Canvas workspace</label>
+            <div class="canvas-fields">
+              <label><span>Width</span><input id="canvasWidth" type="number" min="300" max="1200" value="960" /></label>
+              <label><span>Height</span><input id="canvasHeight" type="number" min="200" max="900" value="720" /></label>
+            </div>
+            <label for="canvasColor">Canvas color</label>
+            <input id="canvasColor" type="color" value="#ffffff" />
+          </div>
+
+          <div class="control-group button-row">
+            <button id="rotateButton" type="button">Rotate 90°</button>
+            <button id="flipButton" type="button">Flip horizontal</button>
+          </div>
+
+          <div class="control-group button-row">
+            <button id="resetButton" type="button">Reset all</button>
+            <button id="downloadButton" type="button">Download PNG</button>
+          </div>
+        </section>
+
+        <section class="panel preview">
+          <div class="canvas-shell">
+            <canvas id="editorCanvas"></canvas>
+            <div class="canvas-label">Live preview</div>
+          </div>
+
+          <div class="status-panel">
+            <h2>Editing features</h2>
+            <p>Hero Programmer Photo Lab supports layered frames, custom overlays, live filters, mask effects, retouch smoothing, and export-ready canvas download.</p>
+            <ul>
+              <li>Built-in and custom frames</li>
+              <li>Brightness, contrast, saturation, blur</li>
+              <li>Grayscale, sepia, invert, vignette</li>
+              <li>Custom masks and skin smoothing</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
